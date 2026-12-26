@@ -87,10 +87,10 @@ summary{cursor:pointer;padding:.8rem 0;font-weight:600}
 .card strong{font-size:1.08rem;font-weight:640}
 .no,.fig,.sub{color:var(--soft);font-size:.92rem}
 .no,.fig{display:block;font-variant-numeric:tabular-nums}
-.card .no{display:flex;justify-content:space-between;align-items:center}
+.card .no{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;column-gap:.5rem}
 .lev{display:inline-flex;align-items:center;gap:3px;color:var(--ink);font-size:.86rem}.card .lev{color:var(--soft)}
-.lev i{width:7px;height:7px;border-radius:50%;border:1px solid currentColor;opacity:.75}.lev i:nth-child(3){margin-right:.35em}
-.lev i:nth-child(1),.lev.medium i:nth-child(2),.lev.hard i{background:currentColor}
+.lev i{width:7px;height:7px;border-radius:50%;border:1px solid currentColor;opacity:.75}.lev i:nth-child(4){margin-right:.35em}
+.lev i:nth-child(1),.lev.medium i:nth-child(2),.lev.hard i:nth-child(-n+3),.lev.very i{background:currentColor}
 .spec .lev{font-size:inherit}.quiet{font-size:.88rem;margin-left:.5rem}
 .why-list{max-width:44em}.why-list dt{font-weight:650}.why-list dd{margin:.1rem 0 1rem;color:var(--soft)}
 .more{margin-top:1rem;max-width:44em}

@@ -7,14 +7,16 @@
   });
 
   // One angle for the whole site: drawings, 3D view, slope, how hard. The page is written for the angle the holds were drawn for.
-  const made = +root.dataset.designed, turn = { hand: root.dataset.hand.split(' ').map(Number), foot: root.dataset.foot.split(' ').map(Number) }, names = { good: 'Good', medium: 'Medium', hard: 'Hard' };
+  const made = +root.dataset.designed, turn = { hand: root.dataset.hand.split(' ').map(Number), foot: root.dataset.foot.split(' ').map(Number) }, names = { good: 'Good', medium: 'Medium', hard: 'Hard', very: 'Very hard' }, load = root.dataset.pull.split(' ').map(Number);
   const shift = (t, a) => { const i = Math.min(Math.floor(a / 10), t.length - 2); return t[i] + (t[i + 1] - t[i]) * (a / 10 - i); }, deg = x => { const r = Math.floor(x + .5); return (r < 0 ? '−' + -r : r) + '°'; };
   const at = (s, a) => { const q = s.split(' '); let v = ''; for (let i = 0; i < q.length; i += 2) if (+q[i + 1] <= a) v = q[i]; return v; };
+  const effort = a => $('.card[data-grip]').forEach(c => { c.dataset.e = shift(load, a) / shift(c.dataset.grip.split(' ').map(Number), a); });      // what the wall asks for against what the hand can hold
   const paint = a => {
     $('input[name=tilt]').forEach(i => { i.value = a; }); $('.tilt output').forEach(o => { o.textContent = a + '°'; }); $('.undo').forEach(b => { b.hidden = a === made; }); $('[data-angle]').forEach(e => { e.textContent = a + '°'; });
     $('[data-slope]').forEach(e => { const d = shift('shoe' in e.dataset ? turn.foot : turn.hand, a); e.textContent = e.dataset.slope.split(' ').map(x => deg(+x + d)).join(' / '); });
     $('[data-levels]').forEach(e => { const v = at(e.dataset.levels, a), c = e.closest('.card'); e.lastElementChild.textContent = names[v]; if (e.classList.contains('lev')) e.className = 'lev ' + v; if (c) c.dataset.level = v; });
     $('.card').forEach(c => { const e = $('[data-slope]', c)[0]; if (e) c.dataset.s = Math.min(...e.dataset.slope.split(' ')) + shift('shoe' in e.dataset ? turn.foot : turn.hand, a); });
+    $('[data-hold]').forEach(e => { e.textContent = Math.round(100 * shift(e.dataset.hold.split(' ').map(Number), a)) + ' %'; }); effort(a);
     $('[data-tally]').forEach(b => { b.textContent = $('.card[data-level=' + b.dataset.tally + ']').length; });
     $('.cut').forEach(s => { const g = $('.hang', s)[0], [x, y] = g.dataset.tip.split(' ').map(Number), r = (a - made) * Math.PI / 180; g.setAttribute('transform', 'rotate(' + (a - made) + ')'); $('.lvl', s)[0].setAttribute('transform', 'translate(0 ' + (x * Math.sin(r) + y * Math.cos(r)).toFixed(2) + ')'); s.setAttribute('aria-label', 'Cut through the hold on a ' + a + ' degree wall'); });
   };
@@ -26,6 +28,7 @@
   addEventListener('input', e => { if (e.target.name === 'tilt') WALL.set(+e.target.value); }); addEventListener('storage', e => { if (e.key === 'wall' && e.newValue !== null) WALL.set(+e.newValue, false); });
   $('.undo').forEach(b => b.addEventListener('click', () => { $('input', b.parentElement)[0].focus(); WALL.set(made); }));
 
+  effort(WALL.now);
   const form = $('.filter')[0];
   if (form) {
     const grid = document.getElementById('grid'), cards = $('.card', grid), sets = $('fieldset', form), sort = form.sort, clear = $('[type=reset]', form)[0], none = $('.none')[0];
@@ -34,7 +37,7 @@
     const update = write => {
       const on = picked(); let n = 0;
       cards.forEach(c => { const ok = on.every(([k, v]) => v.some(x => has(c, k, x))); c.hidden = !ok; n += ok; });
-      const s = sort.value, key = s.replace('-', ''), dir = s[0] === '-' ? -1 : 1, val = c => { const x = +c.dataset[key]; return key === 's' && x === 99 || key === 'd' && !x ? 1e6 : dir * x; };      // holds without a value come last
+      const s = sort.value, key = s.replace('-', ''), dir = s[0] === '-' ? -1 : 1, val = c => { const x = +c.dataset[key]; return key === 's' && x === 99 || key === 'd' && !x || key === 'e' && !(x > 0) ? 1e6 : dir * x; };      // holds without a value come last
       (s ? [...cards].sort((a, b) => val(a) - val(b)) : cards).forEach(c => grid.append(c));
       $('[role=status]', form)[0].innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'hold' : 'holds'); none.hidden = n > 0; clear.hidden = !on.length && !s;
       if (write) { const h = on.map(([k, v]) => k + '=' + v.map(encodeURIComponent).join(',')).concat(s ? ['sort=' + s] : [], WALL.now === made ? [] : ['wall=' + WALL.now]).join('&'); history.replaceState(null, '', '#' + (h || 'holds')); }

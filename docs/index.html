@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-designed="50" data-hand="-50 -40 -30 -20 -10 0 10 20" data-foot="-3 -4 -7 -10 -7 0 9 19">
+<html lang="en" data-designed="50" data-hand="-50 -40 -30 -20 -10 0 10 20" data-foot="-3 -4 -7 -10 -7 0 9 19" data-pull="0.56 0.6886 0.8139 0.9263 1.0163 1.0758 1.1002 1.0912">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,7 +46,7 @@
     <h2>How steep is your wall?</h2>
     <div class="lean"><label class="tilt">It leans <input type="range" name="tilt" min="0" max="70" step="1" value="50"><output>50°</output></label><button type="button" class="undo" hidden>Back to 50°</button></div>
     <p>The drawing shows Classic, cut through the grip. On a <span data-angle>50°</span> wall it slopes <span data-slope="7.0">7°</span>. Below 0° a grip leans in behind its edge.</p>
-    <ul class="tally" aria-label="Estimated difficulty on your wall"><li><a href="#level=good"><b data-tally="good">5</b> good</a></li><li><a href="#level=medium"><b data-tally="medium">16</b> medium</a></li><li><a href="#level=hard"><b data-tally="hard">16</b> hard</a></li></ul>
+    <ul class="tally" aria-label="Estimated difficulty on your wall"><li><a href="#level=good"><b data-tally="good">0</b> good</a></li><li><a href="#level=medium"><b data-tally="medium">10</b> medium</a></li><li><a href="#level=hard"><b data-tally="hard">19</b> hard</a></li><li><a href="#level=very"><b data-tally="very">8</b> very hard</a></li></ul>
     <p class="fine">Slope and difficulty follow your wall on every page. The holds were drawn for 50°, and their strength was only calculated for that angle.</p>
   </div>
 </section>
@@ -77,146 +77,149 @@
   <h2>All holds</h2>
   <form class="filter" aria-label="Filter the holds">
     <fieldset data-key="use"><legend>For</legend><label><input type="checkbox" value="hand"><span>Hands</span></label><label><input type="checkbox" value="foot"><span>Feet</span></label></fieldset>
-    <fieldset data-key="level"><legend>How hard at <span data-angle>50°</span>, estimated</legend><label><input type="checkbox" value="good"><span>Good</span></label><label><input type="checkbox" value="medium"><span>Medium</span></label><label><input type="checkbox" value="hard"><span>Hard</span></label></fieldset>
+    <fieldset data-key="level"><legend>How hard at <span data-angle>50°</span>, estimated</legend><label><input type="checkbox" value="good"><span>Good</span></label><label><input type="checkbox" value="medium"><span>Medium</span></label><label><input type="checkbox" value="hard"><span>Hard</span></label><label><input type="checkbox" value="very"><span>Very hard</span></label></fieldset>
     <fieldset data-key="type"><legend>Type</legend><label><input type="checkbox" value="crimp"><span>Crimp</span></label><label><input type="checkbox" value="pinch"><span>Pinch</span></label><label><input type="checkbox" value="sloper"><span>Sloper</span></label><label><input type="checkbox" value="foothold"><span>Foothold</span></label></fieldset>
     <fieldset data-key="set"><legend>Set</legend><label><input type="checkbox" value="dune"><span>Dune</span></label><label><input type="checkbox" value="erg"><span>Erg</span></label></fieldset>
     <div class="end">
       <p role="status"><b>37</b> holds</p>
-      <label>Sort by <select name="sort"><option value="">set</option><option value="s">slope, flattest first</option><option value="-s">slope, steepest first</option><option value="-d">depth, deepest first</option><option value="d">depth, shallowest first</option><option value="w">width, smallest first</option></select></label>
+      <label>Sort by <select name="sort"><option value="">set</option><option value="e">how hard, easiest first</option><option value="-e">how hard, hardest first</option><option value="s">slope, flattest first</option><option value="-s">slope, steepest first</option><option value="-d">depth, deepest first</option><option value="d">depth, shallowest first</option><option value="w">width, smallest first</option></select></label>
       <button type="reset" hidden>Clear filters</button>
     </div>
   </form>
   <details class="how" id="how-hard">
-    <summary>How “good, medium, hard” is worked out</summary>
-    <p>It is an estimate from the measured shape, not a grade. How hard a hold feels also depends on its edge, its grain, your hands and the move. The limits are our own choice, made with a 50° wall in mind, and will change once people have climbed on the holds.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Rules for the estimate"><table>
-      <thead><tr><th>Type</th><th>Good</th><th>Medium</th><th>Hard</th></tr></thead>
-      <tbody><tr><th>Crimps and edges</th><td>slope up to 15° and at least 15 mm deep</td><td>everything in between</td><td>slope from 22°, or less than 10 mm deep</td></tr><tr><th>Pockets</th><td>slope up to 22°, three fingers or more</td><td>everything in between</td><td>slope from 27°, or only one finger</td></tr><tr><th>Slopers</th><td>slope up to 20°</td><td>21 to 25°</td><td>from 26°</td></tr><tr><th>Pinches</th><td>45 to 70 mm thick</td><td>36 to 44 mm</td><td>less than 36 mm, or more than 70 mm</td></tr><tr><th>Footholds</th><td>slope under the shoe up to 23°</td><td>24 to 27°</td><td>from 28°</td></tr></tbody>
+    <summary>How “good, medium, hard, very hard” is worked out</summary>
+    <p>It is an estimate from the shape, not a grade, and it is meant for somebody who boulders around 6C to 7A. If you climb harder than that, the holds will feel easier than it says here. Nobody has climbed on these holds yet, so the limits will change once people have.</p>
+    <p><b>Holds for hands</b>: we put a simulated hand on every hold. It looks for places where a fingertip fits, sees how deep and how sloped they are, and puts down as many neighbouring fingers as there is room for, up to four. A two-finger pocket gets two fingers, a mono gets one. The result is how much this hand can hold there, compared with a flat 20 mm edge. The steeper the wall, the more of your weight hangs on your hands, so the same hold gets harder:</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Limits for the estimate"><table>
+      <thead><tr><th>Wall leans</th><th>Good</th><th>Medium</th><th>Hard</th><th>Very hard</th></tr></thead>
+      <tbody><tr><th>0°</th><td>from 48 %</td><td>from 38 %</td><td>from 25 %</td><td>less than 25 %</td></tr><tr><th>20°</th><td>from 70 %</td><td>from 55 %</td><td>from 36 %</td><td>less than 36 %</td></tr><tr><th>35°</th><td>from 84 %</td><td>from 66 %</td><td>from 43 %</td><td>less than 43 %</td></tr><tr><th>50°</th><td>from 93 %</td><td>from 72 %</td><td>from 48 %</td><td>less than 48 %</td></tr><tr><th>60°</th><td>from 95 %</td><td>from 74 %</td><td>from 49 %</td><td>less than 49 %</td></tr>      <tr><th>Footholds, any wall</th><td>slope up to 23°</td><td>up to 27°</td><td>up to 31°</td><td>steeper</td></tr></tbody>
     </table></div>
     <div class="words-only">
-        <p><b>Slope</b> is the angle of the grip against level when the hold is on the wall and you pull the way it is meant. 0° is a shelf. The higher the number, the more your fingers want to slide off. Below 0° the grip leans in behind its edge.</p>
-        <p><b>Your wall</b>: every slope was measured at 50°. For another angle the grip turns with the wall, degree for degree. A shoe rolls over the edge, so footholds change less: for them we use the average of 35 footholds, measured at eight wall angles. Between 30° and 60° most are within 4° of it. Pinches are judged by their thickness alone, so their estimate stays the same on every wall.</p>
-        <p><b>Depth</b> is how much of the grip is there for your fingers. <b>Thickness</b> of a pinch is measured 15 and 25 mm below its top; the estimate uses the average.</p>
+        <p><b>Where the numbers come from</b>: how much four fingers hold on edges of 10 to 40 mm and 0 to 40° was measured with eight climbers (<a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/6511/5876">Amca and Arıtan, 2015</a>). That wide pinches hold more than narrow ones is measured too (<a href="https://commons.nmu.edu/isbs/vol43/iss1/31/">Hao and others, 2025</a>). How the force is shared between the fingers, edges below 10 mm, the exact curve for pinches, the weight on your hands and the limits in the table are our own estimates.</p>
+        <p><b>Not in the estimate</b>: the grain, how sharp an edge feels, a place for the thumb on a crimp, how long your fingers are, and the move itself.</p>
+        <p><b>Slope</b> is the angle of the grip against level when the hold is on the wall and you pull the way it is meant. 0° is a shelf. The higher the number, the more your fingers want to slide off. Below 0° the grip leans in behind its edge. The slope on the page is the flattest part of the grip; the simulated hand uses the average under each finger, rounded edge included.</p>
+        <p><b>Your wall</b>: every slope was measured at 50°. For another angle the grip turns with the wall, degree for degree. A shoe rolls over the edge, so footholds change less: for them we use the average of 35 footholds, measured at eight wall angles. Between 30° and 60° most are within 4° of it.</p>
+        <p><b>Depth</b> is how much of the grip is there for your fingers. <b>Thickness</b> of a pinch is measured 15 and 25 mm below its top.</p>
         <p>Footholds are measured under a simulated shoe toe. A hold with several edges is judged by its best one. Jibs without a grip of their own have no estimate.</p>
     </div>
   </details>
   <ul class="grid" id="grid">
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="good" data-s="7.0" data-d="18.0" data-w="162">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-grip="0.989 0.947 0.919 0.824 0.809 0.786 0.738 0.636" data-s="7.0" data-d="18.0" data-w="162">
   <a href="holds/dune-01.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-01.webp" width="760" height="636" alt="Dune 01, Classic" loading="lazy"></span>
-    <span class="no">Dune 01<span class="lev good" data-levels="good 0 medium 59 hard 65"><i></i><i></i><i></i> <span>Good</span></span></span>
+    <span class="no">Dune 01<span class="lev medium" data-levels="good 0 medium 33 hard 60"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>Classic</strong> <span class="sub">deep incut</span>    <span class="fig">Crimp · <span data-slope="7.0">7°</span> slope, 18 mm deep</span>
     <span class="fig">162 × 85 × 27 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-s="23.0" data-d="12.0" data-w="162">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-grip="0.888 0.807 0.781 0.747 0.686 0.596 0.413 0.196" data-s="23.0" data-d="12.0" data-w="162">
   <a href="holds/dune-02.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-02.webp" width="760" height="636" alt="Dune 02, Classic" loading="lazy"></span>
-    <span class="no">Dune 02<span class="lev hard" data-levels="medium 0 hard 49"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Dune 02<span class="lev hard" data-levels="good 0 medium 26 hard 41 very 56"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Classic</strong> <span class="sub">same outline, hardly any incut</span>    <span class="fig">Crimp · <span data-slope="23.0">23°</span> slope, 12 mm deep</span>
     <span class="fig">162 × 85 × 28 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-s="14.0" data-d="14.0" data-w="123">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-grip="0.934 0.864 0.747 0.723 0.694 0.638 0.546 0.367" data-s="14.0" data-d="14.0" data-w="123">
   <a href="holds/dune-03.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-03.webp" width="760" height="636" alt="Dune 03, Short" loading="lazy"></span>
-    <span class="no">Dune 03<span class="lev medium" data-levels="medium 0 hard 58"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 03<span class="lev hard" data-levels="good 0 medium 24 hard 41 very 64"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Short</strong> <span class="sub">three fingers</span>    <span class="fig">Crimp · <span data-slope="14.0">14°</span> slope, 14 mm deep</span>
     <span class="fig">123 × 72 × 26 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-s="13.0" data-d="12.0" data-w="93">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="very" data-grip="0.768 0.704 0.599 0.566 0.525 0.474 0.413 0.281" data-s="13.0" data-d="12.0" data-w="93">
   <a href="holds/dune-04.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-04.webp" width="760" height="636" alt="Dune 04, Short" loading="lazy"></span>
-    <span class="no">Dune 04<span class="lev medium" data-levels="medium 0 hard 59"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 04<span class="lev very" data-levels="good 0 medium 16 hard 25 very 50"><i></i><i></i><i></i><i></i> <span>Very hard</span></span></span>
     <strong>Short</strong> <span class="sub">two fingers</span>    <span class="fig">Crimp · <span data-slope="13.0">13°</span> slope, 12 mm deep</span>
     <span class="fig">93 × 70 × 24 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-s="14.0" data-d="14.0" data-w="141">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-grip="0.972 0.915 0.781 0.759 0.73 0.677 0.581 0.387" data-s="14.0" data-d="14.0" data-w="141">
   <a href="holds/dune-05.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-05.webp" width="760" height="636" alt="Dune 05, Side pull" loading="lazy"></span>
-    <span class="no">Dune 05<span class="lev medium" data-levels="medium 0 hard 58"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 05<span class="lev hard" data-levels="good 0 medium 27 hard 45 very 65"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Side pull</strong> <span class="sub">pulls to the left</span>    <span class="fig">Crimp · <span data-slope="14.0">14°</span> slope, 14 mm deep</span>
     <span class="fig">141 × 96 × 26 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-s="14.0" data-d="14.0" data-w="141">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-grip="0.973 0.913 0.782 0.759 0.727 0.677 0.583 0.388" data-s="14.0" data-d="14.0" data-w="141">
   <a href="holds/dune-06.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-06.webp" width="760" height="636" alt="Dune 06, Side pull" loading="lazy"></span>
-    <span class="no">Dune 06<span class="lev medium" data-levels="medium 0 hard 58"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 06<span class="lev hard" data-levels="good 0 medium 27 hard 45 very 65"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Side pull</strong> <span class="sub">pulls to the right</span>    <span class="fig">Crimp · <span data-slope="14.0">14°</span> slope, 14 mm deep</span>
     <span class="fig">141 × 96 × 26 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-s="20.0" data-d="12.0" data-w="98">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-grip="0.892 0.776 0.75 0.717 0.672 0.598 0.455 0.242" data-s="20.0" data-d="12.0" data-w="98">
   <a href="holds/dune-07.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-07.webp" width="760" height="636" alt="Dune 07, Hook" loading="lazy"></span>
-    <span class="no">Dune 07<span class="lev medium" data-levels="medium 0 hard 52"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 07<span class="lev hard" data-levels="good 0 medium 24 hard 39 very 58"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Hook</strong> <span class="sub">one long horn, pulls far to the left</span>    <span class="fig">Crimp · <span data-slope="20.0">20°</span> slope, 12 mm deep</span>
     <span class="fig">98 × 154 × 25 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-s="17.0" data-d="7.0" data-w="147">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="very" data-grip="0.682 0.62 0.572 0.539 0.494 0.425 0.322 0.178" data-s="17.0" data-d="7.0" data-w="147">
   <a href="holds/dune-08.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-08.webp" width="760" height="636" alt="Dune 08, Shallow" loading="lazy"></span>
-    <span class="no">Dune 08<span class="lev hard" data-levels="hard 0"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Dune 08<span class="lev very" data-levels="good 0 medium 12 hard 23 very 45"><i></i><i></i><i></i><i></i> <span>Very hard</span></span></span>
     <strong>Shallow</strong>    <span class="fig">Crimp · <span data-slope="17.0">17°</span> slope, 7 mm deep</span>
     <span class="fig">147 × 66 × 19 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-s="19.0" data-d="5.0" data-w="131">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="very" data-grip="0.414 0.352 0.33 0.31 0.269 0.219 0.137 0.072" data-s="19.0" data-d="5.0" data-w="131">
   <a href="holds/dune-09.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-09.webp" width="760" height="636" alt="Dune 09, Thinnest edge" loading="lazy"></span>
-    <span class="no">Dune 09<span class="lev hard" data-levels="hard 0"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Dune 09<span class="lev very" data-levels="medium 0 hard 3 very 16"><i></i><i></i><i></i><i></i> <span>Very hard</span></span></span>
     <strong>Thinnest edge</strong>    <span class="fig">Crimp · <span data-slope="19.0">19°</span> slope, 5 mm deep</span>
     <span class="fig">131 × 62 × 17 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="good" data-s="14.0" data-d="15.0" data-w="182">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-grip="0.978 0.925 0.826 0.809 0.788 0.74 0.655 0.446" data-s="14.0" data-d="15.0" data-w="182">
   <a href="holds/dune-10.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-10.webp" width="760" height="636" alt="Dune 10, S-bend" loading="lazy"></span>
-    <span class="no">Dune 10<span class="lev good" data-levels="good 0 medium 52 hard 58"><i></i><i></i><i></i> <span>Good</span></span></span>
+    <span class="no">Dune 10<span class="lev medium" data-levels="good 0 medium 31 hard 52 very 69"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>S-bend</strong> <span class="sub">left hand low</span>    <span class="fig">Crimp · <span data-slope="14.0">14°</span> slope, 15 mm deep</span>
     <span class="fig">182 × 81 × 26 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="good" data-s="14.0" data-d="15.0" data-w="182">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-grip="0.977 0.927 0.825 0.808 0.784 0.737 0.653 0.446" data-s="14.0" data-d="15.0" data-w="182">
   <a href="holds/dune-11.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-11.webp" width="760" height="636" alt="Dune 11, S-bend" loading="lazy"></span>
-    <span class="no">Dune 11<span class="lev good" data-levels="good 0 medium 52 hard 58"><i></i><i></i><i></i> <span>Good</span></span></span>
+    <span class="no">Dune 11<span class="lev medium" data-levels="good 0 medium 31 hard 52 very 68"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>S-bend</strong> <span class="sub">right hand low</span>    <span class="fig">Crimp · <span data-slope="14.0">14°</span> slope, 15 mm deep</span>
     <span class="fig">182 × 81 × 26 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-s="12.0" data-d="13.0" data-w="151">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-grip="0.905 0.859 0.824 0.796 0.772 0.734 0.664 0.513" data-s="12.0" data-d="13.0" data-w="151">
   <a href="holds/dune-12.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-12.webp" width="760" height="636" alt="Dune 12, Upside down" loading="lazy"></span>
-    <span class="no">Dune 12<span class="lev medium" data-levels="medium 0 hard 60"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 12<span class="lev medium" data-levels="good 0 medium 30 hard 52"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>Upside down</strong> <span class="sub">horns hang, best in the middle</span>    <span class="fig">Crimp · <span data-slope="12.0">12°</span> slope, 13 mm deep</span>
     <span class="fig">151 × 75 × 25 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-s="18.0" data-d="17.0" data-w="151">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-grip="0.971 0.903 0.846 0.825 0.792 0.723 0.602 0.36" data-s="18.0" data-d="17.0" data-w="151">
   <a href="holds/dune-13.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-13.webp" width="760" height="636" alt="Dune 13, Thumb hollow in the front" loading="lazy"></span>
-    <span class="no">Dune 13<span class="lev medium" data-levels="good 0 medium 48 hard 54"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 13<span class="lev hard" data-levels="good 0 medium 33 hard 50 very 65"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Thumb hollow in the front</strong>    <span class="fig">Crimp · <span data-slope="18.0">18°</span> slope, 17 mm deep</span>
     <span class="fig">151 × 87 × 30 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-s="16.0" data-d="22.0" data-w="155">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-grip="0.972 0.92 0.851 0.831 0.805 0.747 0.648 0.418" data-s="16.0" data-d="22.0" data-w="155">
   <a href="holds/dune-14.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-14.webp" width="760" height="636" alt="Dune 14, Double" loading="lazy"></span>
-    <span class="no">Dune 14<span class="lev medium" data-levels="good 0 medium 50 hard 56"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 14<span class="lev medium" data-levels="good 0 medium 33 hard 52 very 67"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>Double</strong> <span class="sub">two edges one behind the other</span>    <span class="fig">Crimp · <span data-slope="16.0">16°</span> slope, 22 mm deep</span>
     <span class="fig">155 × 94 × 28 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="medium" data-s="14.0" data-d="10.0" data-w="117">
+<li class="card" data-set="dune" data-type="crimp" data-use="hand" data-level="hard" data-grip="0.732 0.671 0.614 0.58 0.557 0.509 0.44 0.39" data-s="14.0" data-d="10.0" data-w="117">
   <a href="holds/dune-15.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-15.webp" width="760" height="636" alt="Dune 15, Star" loading="lazy"></span>
-    <span class="no">Dune 15<span class="lev medium" data-levels="medium 0 hard 58"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 15<span class="lev hard" data-levels="good 0 medium 15 hard 26 very 54"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Star</strong> <span class="sub">three edges, turn it to change the slope</span>    <span class="fig">Crimp · <span data-slope="14.0 20.0 26.0">14° / 20° / 26°</span> slope, 10 / 9 / 8 mm deep</span>
     <span class="fig">117 × 113 × 30 mm</span>
   </a>
@@ -224,7 +227,7 @@
 <li class="card" data-set="dune" data-type="foothold" data-use="foot" data-level="hard" data-s="28.0" data-d="0" data-w="79">
   <a href="holds/dune-16.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-16.webp" width="760" height="636" alt="Dune 16, Small crescent" loading="lazy"></span>
-    <span class="no">Dune 16<span class="lev hard" data-levels="medium 0 good 12 medium 44 hard 50"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Dune 16<span class="lev hard" data-levels="medium 0 good 12 medium 44 hard 50 very 54"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Small crescent</strong>    <span class="fig">Foothold · <span data-slope="28.0" data-shoe>28°</span> slope under the shoe</span>
     <span class="fig">79 × 52 × 17 mm</span>
   </a>
@@ -232,7 +235,7 @@
 <li class="card" data-set="dune" data-type="foothold" data-use="foot" data-level="medium" data-s="24.0" data-d="0" data-w="81">
   <a href="holds/dune-17.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-17.webp" width="760" height="636" alt="Dune 17, Point" loading="lazy"></span>
-    <span class="no">Dune 17<span class="lev medium" data-levels="good 0 medium 50 hard 54"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 17<span class="lev medium" data-levels="good 0 medium 50 hard 54 very 59"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>Point</strong> <span class="sub">horns hang down</span>    <span class="fig">Foothold · <span data-slope="24.0" data-shoe>24°</span> slope under the shoe</span>
     <span class="fig">81 × 52 × 18 mm</span>
   </a>
@@ -240,7 +243,7 @@
 <li class="card" data-set="dune" data-type="foothold" data-use="foot" data-level="medium" data-s="26.0" data-d="0" data-w="83">
   <a href="holds/dune-18.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-18.webp" width="760" height="636" alt="Dune 18, Claw" loading="lazy"></span>
-    <span class="no">Dune 18<span class="lev medium" data-levels="good 0 medium 47 hard 52"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 18<span class="lev medium" data-levels="good 0 medium 47 hard 52 very 57"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>Claw</strong> <span class="sub">deep incut to pull with the toes</span>    <span class="fig">Foothold · <span data-slope="26.0" data-shoe>26°</span> slope under the shoe</span>
     <span class="fig">83 × 57 × 21 mm</span>
   </a>
@@ -248,7 +251,7 @@
 <li class="card" data-set="dune" data-type="foothold" data-use="foot" data-level="hard" data-s="29.0" data-d="0" data-w="111">
   <a href="holds/dune-19.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-19.webp" width="760" height="636" alt="Dune 19, Blade" loading="lazy"></span>
-    <span class="no">Dune 19<span class="lev hard" data-levels="medium 0 good 16 medium 43 hard 48"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Dune 19<span class="lev hard" data-levels="medium 0 good 16 medium 43 hard 48 very 53"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Blade</strong> <span class="sub">long thin edge</span>    <span class="fig">Foothold · <span data-slope="29.0" data-shoe>29°</span> slope under the shoe</span>
     <span class="fig">111 × 54 × 15 mm</span>
   </a>
@@ -256,7 +259,7 @@
 <li class="card" data-set="dune" data-type="foothold" data-use="foot" data-level="medium" data-s="27.0" data-d="0" data-w="86">
   <a href="holds/dune-20.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-20.webp" width="760" height="636" alt="Dune 20, Side edge" loading="lazy"></span>
-    <span class="no">Dune 20<span class="lev medium" data-levels="medium 0 good 6 medium 45 hard 51"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 20<span class="lev medium" data-levels="medium 0 good 6 medium 45 hard 51 very 55"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>Side edge</strong> <span class="sub">pushes to the left</span>    <span class="fig">Foothold · <span data-slope="27.0" data-shoe>27°</span> slope under the shoe</span>
     <span class="fig">86 × 67 × 18 mm</span>
   </a>
@@ -264,7 +267,7 @@
 <li class="card" data-set="dune" data-type="foothold" data-use="foot" data-level="medium" data-s="27.0" data-d="0" data-w="86">
   <a href="holds/dune-21.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-21.webp" width="760" height="636" alt="Dune 21, Side edge" loading="lazy"></span>
-    <span class="no">Dune 21<span class="lev medium" data-levels="medium 0 good 6 medium 45 hard 51"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Dune 21<span class="lev medium" data-levels="medium 0 good 6 medium 45 hard 51 very 55"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>Side edge</strong> <span class="sub">pushes to the right</span>    <span class="fig">Foothold · <span data-slope="27.0" data-shoe>27°</span> slope under the shoe</span>
     <span class="fig">86 × 67 × 18 mm</span>
   </a>
@@ -272,127 +275,127 @@
 <li class="card" data-set="dune" data-type="foothold" data-use="foot" data-level="hard" data-s="30.0" data-d="0" data-w="91">
   <a href="holds/dune-22.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-22.webp" width="760" height="636" alt="Dune 22, Two steps" loading="lazy"></span>
-    <span class="no">Dune 22<span class="lev hard" data-levels="medium 0 good 19 medium 41 hard 47"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Dune 22<span class="lev hard" data-levels="medium 0 good 19 medium 41 hard 47 very 52"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Two steps</strong> <span class="sub">inner and outer edge</span>    <span class="fig">Foothold · <span data-slope="30.0 34.0" data-shoe>30° / 34°</span> slope under the shoe</span>
     <span class="fig">91 × 70 × 25 mm</span>
   </a>
 </li>
-<li class="card" data-set="dune" data-type="foothold" data-use="foot" data-level="hard" data-s="32.0" data-d="0" data-w="88">
+<li class="card" data-set="dune" data-type="foothold" data-use="foot" data-level="very" data-s="32.0" data-d="0" data-w="88">
   <a href="holds/dune-23.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-dune-23.webp" width="760" height="636" alt="Dune 23, Small star" loading="lazy"></span>
-    <span class="no">Dune 23<span class="lev hard" data-levels="hard 0 medium 12 good 26 medium 35 hard 44"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Dune 23<span class="lev very" data-levels="hard 0 medium 12 good 26 medium 35 hard 44 very 50"><i></i><i></i><i></i><i></i> <span>Very hard</span></span></span>
     <strong>Small star</strong> <span class="sub">three toe edges</span>    <span class="fig">Foothold · <span data-slope="32.0 33.0 34.0" data-shoe>32° / 33° / 34°</span> slope under the shoe</span>
     <span class="fig">88 × 83 × 23 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="hard" data-s="99" data-d="0" data-w="85">
+<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="hard" data-grip="0.574 0.575 0.576 0.576 0.577 0.577 0.578 0.578" data-s="99" data-d="0" data-w="85">
   <a href="holds/erg-01.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-01.webp" width="760" height="636" alt="Erg 01, Narrow ridge" loading="lazy"></span>
-    <span class="no">Erg 01<span class="lev hard" data-levels="hard 0"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Erg 01<span class="lev hard" data-levels="good 0 medium 9 hard 24"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Narrow ridge</strong>    <span class="fig">Pinch · 34 mm thick</span>
     <span class="fig">85 × 142 × 44 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="medium" data-s="99" data-d="0" data-w="68">
+<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="hard" data-grip="0.684 0.685 0.686 0.687 0.687 0.688 0.688 0.689" data-s="99" data-d="0" data-w="68">
   <a href="holds/erg-02.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-02.webp" width="760" height="636" alt="Erg 02, Medium ridge" loading="lazy"></span>
-    <span class="no">Erg 02<span class="lev medium" data-levels="medium 0"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Erg 02<span class="lev hard" data-levels="good 0 medium 19 hard 41"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Medium ridge</strong>    <span class="fig">Pinch · 44 mm thick</span>
     <span class="fig">68 × 166 × 48 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="good" data-s="99" data-d="0" data-w="82">
+<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="medium" data-grip="0.764 0.76 0.756 0.754 0.751 0.749 0.747 0.744" data-s="99" data-d="0" data-w="82">
   <a href="holds/erg-03.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-03.webp" width="760" height="636" alt="Erg 03, Wide ridge" loading="lazy"></span>
-    <span class="no">Erg 03<span class="lev good" data-levels="good 0"><i></i><i></i><i></i> <span>Good</span></span></span>
+    <span class="no">Erg 03<span class="lev medium" data-levels="good 0 medium 26"><i></i><i></i><i></i><i></i> <span>Medium</span></span></span>
     <strong>Wide ridge</strong>    <span class="fig">Pinch · 56 mm thick</span>
     <span class="fig">82 × 175 × 52 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="medium" data-s="99" data-d="0" data-w="100">
+<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="hard" data-grip="0.658 0.662 0.666 0.668 0.67 0.673 0.675 0.677" data-s="99" data-d="0" data-w="100">
   <a href="holds/erg-04.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-04.webp" width="760" height="636" alt="Erg 04, S-ridge" loading="lazy"></span>
-    <span class="no">Erg 04<span class="lev medium" data-levels="medium 0"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Erg 04<span class="lev hard" data-levels="good 0 medium 17 hard 38"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>S-ridge</strong>    <span class="fig">Pinch · 41 mm thick</span>
     <span class="fig">100 × 184 × 47 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="good" data-s="99" data-d="0" data-w="71">
+<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="hard" data-grip="0.701 0.701 0.702 0.703 0.703 0.703 0.704 0.704" data-s="99" data-d="0" data-w="71">
   <a href="holds/erg-05.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-05.webp" width="760" height="636" alt="Erg 05, Drop" loading="lazy"></span>
-    <span class="no">Erg 05<span class="lev good" data-levels="good 0"><i></i><i></i><i></i> <span>Good</span></span></span>
+    <span class="no">Erg 05<span class="lev hard" data-levels="good 0 medium 21 hard 45"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Drop</strong>    <span class="fig">Pinch · 46 mm thick</span>
     <span class="fig">71 × 166 × 48 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="medium" data-s="99" data-d="0" data-w="126">
+<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="hard" data-grip="0.656 0.657 0.658 0.659 0.66 0.661 0.661 0.662" data-s="99" data-d="0" data-w="126">
   <a href="holds/erg-06.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-06.webp" width="760" height="636" alt="Erg 06, Curved ridge" loading="lazy"></span>
-    <span class="no">Erg 06<span class="lev medium" data-levels="medium 0"><i></i><i></i><i></i> <span>Medium</span></span></span>
+    <span class="no">Erg 06<span class="lev hard" data-levels="good 0 medium 16 hard 36"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Curved ridge</strong>    <span class="fig">Pinch · 41 mm thick</span>
     <span class="fig">126 × 144 × 45 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="hard" data-s="99" data-d="0" data-w="121">
+<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="very" data-grip="0.484 0.476 0.471 0.467 0.463 0.459 0.456 0.452" data-s="99" data-d="0" data-w="121">
   <a href="holds/erg-07.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-07.webp" width="760" height="636" alt="Erg 07, Steep dune" loading="lazy"></span>
-    <span class="no">Erg 07<span class="lev hard" data-levels="hard 0"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Erg 07<span class="lev very" data-levels="good 0 medium 1 hard 12 very 43"><i></i><i></i><i></i><i></i> <span>Very hard</span></span></span>
     <strong>Steep dune</strong> <span class="sub">thumb hollow, left</span>    <span class="fig">Pinch · 24 mm thick</span>
     <span class="fig">121 × 135 × 45 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-s="27.0" data-d="13.0" data-w="170">
+<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-grip="0.929 0.871 0.816 0.745 0.65 0.489 0.292 0.1" data-s="27.0" data-d="13.0" data-w="170">
   <a href="holds/erg-08.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-08.webp" width="760" height="636" alt="Erg 08, Round dune" loading="lazy"></span>
-    <span class="no">Erg 08<span class="lev hard" data-levels="good 0 medium 44 hard 49"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Erg 08<span class="lev hard" data-levels="good 0 medium 27 hard 38 very 51"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Round dune</strong>    <span class="fig">Sloper · <span data-slope="27.0">27°</span> slope, 13 mm deep</span>
     <span class="fig">170 × 89 × 46 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-s="28.0" data-d="10.0" data-w="214">
+<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-grip="0.908 0.852 0.787 0.728 0.66 0.512 0.308 0.103" data-s="28.0" data-d="10.0" data-w="214">
   <a href="holds/erg-09.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-09.webp" width="760" height="636" alt="Erg 09, Long rail" loading="lazy"></span>
-    <span class="no">Erg 09<span class="lev hard" data-levels="good 0 medium 43 hard 48"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Erg 09<span class="lev hard" data-levels="good 0 medium 26 hard 39 very 52"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Long rail</strong>    <span class="fig">Sloper · <span data-slope="28.0">28°</span> slope, 10 mm deep</span>
     <span class="fig">214 × 76 × 41 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-s="31.0" data-d="9.0" data-w="202">
+<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="very" data-grip="0.855 0.747 0.688 0.61 0.501 0.354 0.188 0.041" data-s="31.0" data-d="9.0" data-w="202">
   <a href="holds/erg-10.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-10.webp" width="760" height="636" alt="Erg 10, S-bend" loading="lazy"></span>
-    <span class="no">Erg 10<span class="lev hard" data-levels="good 0 medium 40 hard 45"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Erg 10<span class="lev very" data-levels="good 0 medium 20 hard 30 very 43"><i></i><i></i><i></i><i></i> <span>Very hard</span></span></span>
     <strong>S-bend</strong>    <span class="fig">Sloper · <span data-slope="31.0">31°</span> slope, 9 mm deep</span>
     <span class="fig">202 × 99 × 41 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-s="27.0" data-d="14.0" data-w="164">
+<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-grip="0.93 0.859 0.798 0.725 0.64 0.493 0.301 0.101" data-s="27.0" data-d="14.0" data-w="164">
   <a href="holds/erg-11.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-11.webp" width="760" height="636" alt="Erg 11, Side pull" loading="lazy"></span>
-    <span class="no">Erg 11<span class="lev hard" data-levels="good 0 medium 44 hard 49"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Erg 11<span class="lev hard" data-levels="good 0 medium 26 hard 37 very 51"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Side pull</strong> <span class="sub">to the left</span>    <span class="fig">Sloper · <span data-slope="27.0">27°</span> slope, 14 mm deep</span>
     <span class="fig">164 × 115 × 43 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-s="26.0" data-d="14.0" data-w="214">
+<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="very" data-grip="0.894 0.833 0.767 0.673 0.593 0.446 0.219 0.079" data-s="26.0" data-d="14.0" data-w="214">
   <a href="holds/erg-12.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-12.webp" width="760" height="636" alt="Erg 12, Two tops" loading="lazy"></span>
-    <span class="no">Erg 12<span class="lev hard" data-levels="good 0 medium 45 hard 50"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Erg 12<span class="lev very" data-levels="good 0 medium 24 hard 34 very 49"><i></i><i></i><i></i><i></i> <span>Very hard</span></span></span>
     <strong>Two tops</strong>    <span class="fig">Sloper · <span data-slope="26.0">26°</span> slope, 14 mm deep</span>
     <span class="fig">214 × 72 × 42 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="hard" data-s="99" data-d="0" data-w="121">
+<li class="card" data-set="erg" data-type="pinch" data-use="hand" data-level="very" data-grip="0.484 0.476 0.471 0.467 0.463 0.459 0.456 0.452" data-s="99" data-d="0" data-w="121">
   <a href="holds/erg-13.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-13.webp" width="760" height="636" alt="Erg 13, Steep dune" loading="lazy"></span>
-    <span class="no">Erg 13<span class="lev hard" data-levels="hard 0"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Erg 13<span class="lev very" data-levels="good 0 medium 1 hard 12 very 43"><i></i><i></i><i></i><i></i> <span>Very hard</span></span></span>
     <strong>Steep dune</strong> <span class="sub">thumb hollow, right</span>    <span class="fig">Pinch · 24 mm thick</span>
     <span class="fig">121 × 135 × 45 mm</span>
   </a>
 </li>
-<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-s="27.0" data-d="13.0" data-w="164">
+<li class="card" data-set="erg" data-type="sloper" data-use="hand" data-level="hard" data-grip="0.929 0.865 0.803 0.726 0.638 0.492 0.297 0.095" data-s="27.0" data-d="13.0" data-w="164">
   <a href="holds/erg-14.html">
     <span class="pic" style="--wall:#DCCFB8;--on:#14303A"><img src="img/hold-erg-14.webp" width="760" height="636" alt="Erg 14, Side pull" loading="lazy"></span>
-    <span class="no">Erg 14<span class="lev hard" data-levels="good 0 medium 44 hard 49"><i></i><i></i><i></i> <span>Hard</span></span></span>
+    <span class="no">Erg 14<span class="lev hard" data-levels="good 0 medium 26 hard 37 very 51"><i></i><i></i><i></i><i></i> <span>Hard</span></span></span>
     <strong>Side pull</strong> <span class="sub">to the right</span>    <span class="fig">Sloper · <span data-slope="27.0">27°</span> slope, 13 mm deep</span>
     <span class="fig">164 × 115 × 43 mm</span>
   </a>
