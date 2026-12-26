@@ -47,7 +47,7 @@
   <p>I pull on hand holds with 2000 N. That is like hanging 200 kg on one hold, or a 100 kg climber who jumps into it with twice their weight. Footholds get 1500 N.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Results per set"><table class="wide">
     <thead><tr><th>Set</th><th>Calculated for</th><th>Load</th><th class="r">Across the layers</th><th class="r">Any direction</th></tr></thead>
-    <tbody><tr><th><a href="sets/dune.html">Dune</a></th><td>the print as it is sliced</td><td>Crimps: 2000 N on the edge. Footholds: 1500 N on the edge</td><td class="r">5 to 15 MPa</td><td class="r">15 to 27 MPa</td></tr><tr><th><a href="sets/dune-crest.html">Dune Crest</a></th><td>the print as it is sliced</td><td>2000 N on one hold</td><td class="r">6 to 13 MPa</td><td class="r">11 to 17 MPa</td></tr></tbody>
+    <tbody><tr><th><a href="sets/dune.html">Dune</a></th><td>the print as it is sliced</td><td>Crimps: 2000 N on the edge. Footholds: 1500 N on the edge</td><td class="r">9 to 14 MPa</td><td class="r">14 to 27 MPa</td></tr><tr><th><a href="sets/dune-crest.html">Dune Crest</a></th><td>the print as it is sliced</td><td>2000 N on one hold</td><td class="r">6 to 13 MPa</td><td class="r">11 to 17 MPa</td></tr></tbody>
   </table></div>
 <p>“As it is sliced” means that I only count the plastic that the printer really puts down: solid walls and thin infill. If I pretended that the holds were solid, the numbers would look three to four times better, but they would be wrong.</p>  <p>For comparison: Bambu Lab says its PLA Basic breaks at about 39 MPa along the layers and 35 MPa across them. They measured that on small, solid test bars that were pulled once. <a href="printing.html#matte">Matte PLA is weaker.</a></p>
   <p><b>Please do not turn this into a safety factor.</b> My calculation knows nothing about layers that did not stick well, a hot room, plastic that slowly gives way, notches or a screw that is too tight. All of these make a hold weaker, and I have not measured by how much.</p>
@@ -55,7 +55,7 @@
   <h2 id="load-test">Can you help with a load test?</h2>
   <p>What is missing is a professional load test with measured numbers. I do not have the equipment for it. It could be done like this:</p>
   <ol class="steps">
-    <li>Print a hold with the settings from the file. The most interesting ones are those with the highest calculated stress across the layers, for example <a href="holds/dune-15.html">Dune 15</a>, <a href="holds/dune-11.html">Dune 11</a> and <a href="holds/dune-14.html">Dune 14</a>.</li>
+    <li>Print a hold with the settings from the file. The most interesting ones are those with the highest calculated stress across the layers, for example <a href="holds/dune-18.html">Dune 18</a>, <a href="holds/dune-23.html">Dune 23</a> and <a href="holds/dune-04.html">Dune 04</a>.</li>
     <li>Screw it onto 18 mm birch multiplex, with a screw in every hole.</li>
     <li>Pull on the grip with a winch or a hydraulic cylinder, in the direction a climber would. A load cell in between records the force. Nobody stands in line with the hold, and everybody wears safety glasses.</li>
     <li>Go up slowly to 2000 N, the load I use in my calculation, or 1500 N for a foothold. Keep it there for a minute. Look for cracks, white lines and screws that move.</li>
