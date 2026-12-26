@@ -148,6 +148,7 @@ tbody th{font-weight:600}
 .views button:first-child,.zoom button:first-child{border-radius:3px 0 0 3px}.views button:last-child,.zoom button:last-child{border-radius:0 3px 3px 0}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .zoom button{min-width:2.4em}
+.views.extra{gap:.35rem}.views.extra button{border-radius:3px;margin:0}
 .tilt{display:flex;align-items:center;gap:.6rem;flex:1 1 240px}
 .tilt input,.slides input{accent-color:var(--orange);flex:1;min-width:90px}
 .tilt output{min-width:2.6em;font-weight:600;font-variant-numeric:tabular-nums}
