@@ -87,14 +87,23 @@
 </footer>
 <dialog class="give" aria-labelledby="give-title">
   <form method="dialog"><button class="shut" aria-label="Close without downloading">×</button></form>
+  <div class="ask">
   <h2 id="give-title" tabindex="-1" autofocus>Your download is free</h2>
   <p>If you like the holds, you can help with a small donation. It pays for filament and test prints. You get the same files either way.</p>
   <div class="choose">
-<a class="btn" data-get href="https://ko-fi.com/mtunix" target="_blank" rel="noopener noreferrer">Donate and download</a>    <button type="button" class="btn plain" data-get>Download for free</button>
+    <button type="button" class="btn" data-pay>Donate and download</button>
+    <button type="button" class="btn plain" data-get>Download for free</button>
   </div>
-  <p class="fine">Donating opens Ko-fi in a new tab. File: <span class="which"></span></p>
+  <p class="fine">Donating loads Ko-fi here in this box. File: <span class="which"></span></p>
   <p class="fine">No hold here has been printed or load-tested yet. <a href="safety.html">Read this before you climb</a></p>
-</dialog>
+  </div>
+<div class="pay" hidden>
+  <h2 id="pay-title" tabindex="-1">Support PLAteau Holds</h2>
+  <p>Choose an amount and pay below. After that, start your download.</p>
+  <iframe title="Donate with Ko-fi" data-src="https://ko-fi.com/mtunix/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" allow="payment"></iframe>
+  <button type="button" class="btn" data-get>Done, download now</button>
+  <p class="fine"><a href="https://ko-fi.com/mtunix" target="_blank" rel="noopener noreferrer">Nothing to see? Open Ko-fi in a new tab</a><button type="button" class="link" data-get>Download without donating</button></p>
+  </div></dialog>
 <script src="assets/site.js"></script>
 </body>
 </html>

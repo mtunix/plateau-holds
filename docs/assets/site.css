@@ -175,6 +175,8 @@ svg text{font-family:inherit;font-size:6.4px;fill:var(--soft);text-anchor:middle
 .give h2{margin:0 2rem .7rem 0;outline:0}.give .fine{margin:.5rem 0 0;overflow-wrap:anywhere}.choose{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.3rem 0 1rem}.choose .btn{font:inherit;font-weight:600;text-align:center;border:1px solid var(--ink);cursor:pointer;padding:.7em .6em}
 .choose .plain{background:none;color:var(--ink)}.choose .plain:hover{background:var(--shade)}.shut{position:absolute;top:.7rem;right:.8rem;width:2.4rem;height:2.4rem;border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--soft)}
 @media(max-width:420px){.choose{grid-template-columns:1fr}}
+.paying[open]{box-sizing:border-box;display:flex;flex-direction:column;height:min(56rem,calc(100dvh - 1.5rem));max-height:none;padding:1.3rem 1.3rem 1rem}.pay:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}.pay h2{margin-bottom:.3rem}.pay>p{margin:0 0 .8rem}.pay iframe{flex:1;min-height:0;width:100%;border:0;border-radius:4px;background:#f9f9f9;color-scheme:light}
+.pay .btn{font:inherit;font-weight:600;text-align:center;border:1px solid var(--ink);cursor:pointer;padding:.7em .6em;margin-top:.8rem}.give .pay .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;margin-top:.7rem}.link{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.15em;cursor:pointer}
 
 .guide>*{max-width:54rem}
 .guide h1{margin-bottom:1rem}.guide h2{margin-top:3rem}.guide h2+h3{margin-top:0}

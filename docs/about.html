@@ -48,7 +48,7 @@
 <h2 id="support">Support the project</h2>
   <p>All files are free. If you want to help with filament and test prints, you can leave a tip on <a href="https://ko-fi.com/mtunix" rel="noopener noreferrer">Ko-fi</a>. That is voluntary and does not buy anything: no support, no extra files and no promise that a hold will last.</p>
   <h2>This page</h2>
-  <p>It works without an internet connection, sets no cookies, counts no visitors and loads nothing from other servers. It is hosted on GitHub Pages, and the print files come from GitHub, which sees your IP address when you open or download something. The 3D view uses <a href="licences/three.txt">three.js (MIT licence)</a>. The typeface is <a href="licences/archivo.txt">Archivo (SIL Open Font License)</a>.</p>
+  <p>It works without an internet connection, sets no cookies, counts no visitors and loads nothing from other servers, with one exception: if you click “Donate and download”, the panel of Ko-fi is loaded into the page. From then on Ko-fi sees your IP address, may set cookies, and its own privacy policy applies. It is hosted on GitHub Pages, and the print files come from GitHub, which sees your IP address when you open or download something. The 3D view uses <a href="licences/three.txt">three.js (MIT licence)</a>. The typeface is <a href="licences/archivo.txt">Archivo (SIL Open Font License)</a>.</p>
 </article>
 </main>
 <footer class="foot">
@@ -61,14 +61,23 @@
 </footer>
 <dialog class="give" aria-labelledby="give-title">
   <form method="dialog"><button class="shut" aria-label="Close without downloading">×</button></form>
+  <div class="ask">
   <h2 id="give-title" tabindex="-1" autofocus>Your download is free</h2>
   <p>If you like the holds, you can help with a small donation. It pays for filament and test prints. You get the same files either way.</p>
   <div class="choose">
-<a class="btn" data-get href="https://ko-fi.com/mtunix" target="_blank" rel="noopener noreferrer">Donate and download</a>    <button type="button" class="btn plain" data-get>Download for free</button>
+    <button type="button" class="btn" data-pay>Donate and download</button>
+    <button type="button" class="btn plain" data-get>Download for free</button>
   </div>
-  <p class="fine">Donating opens Ko-fi in a new tab. File: <span class="which"></span></p>
+  <p class="fine">Donating loads Ko-fi here in this box. File: <span class="which"></span></p>
   <p class="fine">No hold here has been printed or load-tested yet. <a href="safety.html">Read this before you climb</a></p>
-</dialog>
+  </div>
+<div class="pay" hidden>
+  <h2 id="pay-title" tabindex="-1">Support PLAteau Holds</h2>
+  <p>Choose an amount and pay below. After that, start your download.</p>
+  <iframe title="Donate with Ko-fi" data-src="https://ko-fi.com/mtunix/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" allow="payment"></iframe>
+  <button type="button" class="btn" data-get>Done, download now</button>
+  <p class="fine"><a href="https://ko-fi.com/mtunix" target="_blank" rel="noopener noreferrer">Nothing to see? Open Ko-fi in a new tab</a><button type="button" class="link" data-get>Download without donating</button></p>
+  </div></dialog>
 <script src="assets/site.js"></script>
 </body>
 </html>

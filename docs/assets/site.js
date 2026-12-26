@@ -44,16 +44,18 @@
     addEventListener('change', e => { if (e.target.name === 'tilt' && location.hash.includes('=')) update(true); }); read(); update();
   }
 
-  // Before the first download of a visit: ask for a donation. Both buttons download. Without this file, or in an old browser, links simply download.
+  // Before the first download of a visit: ask for a donation. Donating shows Ko-fi's own panel in the box, and the file waits for the button below it: a page cannot see what happens inside a panel from another site, so it cannot know whether somebody has paid. Ko-fi is loaded only then. Without this file, or in an old browser, links simply download.
   const give = $('.give')[0];
   if (give && give.showModal) {
     let link = null, asked = false; try { asked = !!sessionStorage.getItem('asked'); } catch (e) { /* private window */ }
+    const pay = $('.pay', give)[0], step = on => { if (!pay) return; $('.ask', give)[0].hidden = on; pay.hidden = !on; give.classList.toggle('paying', on); give.setAttribute('aria-labelledby', on ? 'pay-title' : 'give-title'); };
     document.addEventListener('click', e => {
       const a = e.target.closest('a[download]'); if (!a || asked || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault(); link = a; $('.which', give)[0].textContent = decodeURIComponent(a.pathname.split('/').pop()); give.showModal();
+      e.preventDefault(); link = a; $('.which', give)[0].textContent = decodeURIComponent(a.pathname.split('/').pop()); step(false); give.showModal();
     });
+    $('[data-pay]', give).forEach(b => b.addEventListener('click', () => { const f = $('iframe', pay)[0]; if (!f.src) f.src = f.dataset.src; step(true); $('h2', pay)[0].focus(); }));
     $('[data-get]', give).forEach(b => b.addEventListener('click', () => { asked = true; try { sessionStorage.setItem('asked', 1); } catch (e) { /* private window */ } give.close(); link.click(); }));
-    give.addEventListener('click', e => { if (e.target === give) give.close(); });      // a click beside the box
+    give.addEventListener('click', e => { if (e.target === give && (!pay || pay.hidden)) give.close(); });      // a click beside the box, but not in the middle of a payment
   }
 
   $('.calc').forEach(f => {                     // screws go right through the panel: panel + plastic + 7 mm, next 5 mm
