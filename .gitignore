@@ -1,0 +1,6 @@
+# print files belong into a release, not into git
+*.3mf
+*.stl
+*.step
+*.zip
+.DS_Store
