@@ -48,7 +48,8 @@
   const give = $('.give')[0];
   if (give && give.showModal) {
     let link = null, asked = false; try { asked = !!sessionStorage.getItem('asked'); } catch (e) { /* private window */ }
-    const pay = $('.pay', give)[0], step = on => { if (!pay) return; $('.ask', give)[0].hidden = on; pay.hidden = !on; give.classList.toggle('paying', on); give.setAttribute('aria-labelledby', on ? 'pay-title' : 'give-title'); };
+    let timer = 0; const pay = $('.pay', give)[0], step = on => { if (!pay) return; clearTimeout(timer); pay.classList.toggle('early', on); if (on) timer = setTimeout(() => pay.classList.remove('early'), 5000);      // “Done” comes after 5 seconds, so that nobody clicks it before Ko-fi is there
+      $('.ask', give)[0].hidden = on; pay.hidden = !on; give.classList.toggle('paying', on); give.setAttribute('aria-labelledby', on ? 'pay-title' : 'give-title'); };
     document.addEventListener('click', e => {
       const a = e.target.closest('a[download]'); if (!a || asked || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault(); link = a; $('.which', give)[0].textContent = decodeURIComponent(a.pathname.split('/').pop()); step(false); give.showModal();
