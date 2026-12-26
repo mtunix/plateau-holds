@@ -1,13 +1,17 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg"><img src=".github/logo-light.svg" width="420" alt="PLAteau"></picture></p>
 
-**PLAteau Holds: climbing holds to print yourself, drawn for steep home walls.**
+**Climbing holds I designed for my steep spray wall at home. Print them for yours.**
 
-[**Look at all holds**](https://mtunix.github.io/plateau-holds/) in 3D, set the angle of your own wall, and see slope, difficulty and screw lengths for every hold.
+[**Have a look at all holds**](https://mtunix.github.io/plateau-holds/) in 3D. You can set the angle of your own wall and see the slope, the difficulty and the right screws for every hold.
 
 ![The Dune set](docs/img/set-dune.webp)
 
 > [!WARNING]
-> Nobody has printed or load-tested these holds yet. The strength numbers are calculated, not measured. Read the [safety page](https://mtunix.github.io/plateau-holds/safety.html) before you climb on anything. If you print a hold, you are the one testing it.
+> These holds are new, and I have not printed or load-tested them yet. The strength numbers are calculated, not measured. Read the [safety page](https://mtunix.github.io/plateau-holds/safety.html) before you climb on anything. If you print a hold, you are the one testing it.
+
+## My wall
+
+I have a spray wall at home that leans 50°, and I climb on printed holds there. It is right below the roof, so it gets quite cold in winter and quite hot in summer: from −5 to 42 °C. I have been testing different holds and print profiles for two years, and so far no hold has broken. The sets here are newer than that and still have to prove themselves.
 
 ## The sets
 
@@ -16,21 +20,21 @@
 | [**Dune**](https://mtunix.github.io/plateau-holds/sets/dune.html) | 15 crimps, 8 footholds | [dune-v1.0](https://github.com/mtunix/plateau-holds/releases/tag/dune-v1.0) |
 | [**Erg**](https://mtunix.github.io/plateau-holds/sets/erg.html) | 8 pinches, 6 slopers | [erg-v1.0](https://github.com/mtunix/plateau-holds/releases/tag/erg-v1.0) |
 
-More sets will follow, each as its own release.
+I am working on more sets. Each one will get its own release.
 
 ## Print and mount
 
-- **Printer:** the plates are OrcaSlicer projects for a Bambu Lab P1S (0.4 mm nozzle, 256 × 256 mm bed), PLA, two colours, no supports. Do not scale them. More in the [printing guide](https://mtunix.github.io/plateau-holds/printing.html).
+- **Printer:** I print on a Bambu Lab P1S, so the plates are OrcaSlicer projects for it (0.4 mm nozzle, 256 × 256 mm bed). PLA, two colours, no supports. Please do not scale them. More in the [printing guide](https://mtunix.github.io/plateau-holds/printing.html).
 - **Screws:** 4.5 mm countersunk wood screws, one in every hole, right through the panel. More in the [mounting guide](https://mtunix.github.io/plateau-holds/mounting.html).
 
 ## Support
 
-Everything here is free. If you want to help with filament and test prints, you can [leave a tip on Ko-fi](https://ko-fi.com/mtunix).
+Everything here is free. If you want to help me pay for filament and test prints, you can [leave a tip on Ko-fi](https://ko-fi.com/mtunix).
 
-Printed or tested one? Please open an issue and tell how it went, above all if something broke.
+Did you print one? Please open an issue and tell me how it went, especially if something broke.
 
 ## Licence
 
-Holds, files, pictures and texts: [CC BY-NC-SA 4.0](LICENSE). Print, change and share them, name PLAteau Holds as the source, do not sell them, and share changed versions under the same terms. There is no warranty.
+Holds, files, pictures and texts: [CC BY-NC-SA 4.0](LICENSE). You can print, change and share them. Please name PLAteau Holds as the source, do not sell them, and use the same licence if you share a changed version. There is no warranty.
 
 The website in `docs/` also contains [three.js](docs/licences/three.txt) (MIT) and the typeface [Archivo](docs/licences/archivo.txt) (SIL Open Font License).
