@@ -38,8 +38,8 @@
 
   <h2>What I have checked, and what I have not</h2>
   <div class="know">
-    <div><h3>Checked, on the computer</h3><ul><li>The 3D models are closed all the way round, and I have sliced every plate once as a test.</li><li>I measured slope, depth and size on the finished shapes.</li><li>I calculated the load on the plastic and on the screws, for a wall that leans 50°, for the print as it is sliced.</li></ul></div>
-    <div><h3>Not checked yet</h3><ul><li>I do not know how these shapes last: wear, chalk, heat, screws that stay tight for years.</li><li>There is no test to EN 12572-3, the European standard for climbing holds.</li></ul></div>
+    <div><h3>Checked</h3><ul><li>I climb on my own printed holds at home. I weigh 80 kg, and none has broken in two years. The holds on this page are newer designs.</li><li>The 3D models are closed all the way round, and I have sliced every plate once as a test.</li><li>I measured slope, depth and size on the 3D models.</li><li>I calculated the load on the plastic and on the screws, for a wall that leans 50°, for the print as it is sliced.</li></ul></div>
+    <div><h3>Not checked yet</h3><ul><li>I do not know how these shapes last: wear, chalk, heat, screws that stay tight for years.</li><li>There is no <a href="#load-test">load test</a> with measured numbers.</li><li>There is no test to EN 12572-3, the European standard for climbing holds.</li></ul></div>
   </div>
 
   <h2 id="stress">What the strength number means</h2>
@@ -52,14 +52,17 @@
 <p>“As it is sliced” means that I only count the plastic that the printer really puts down: solid walls and thin infill. If I pretended that the holds were solid, the numbers would look three to four times better, but they would be wrong.</p>  <p>For comparison: Bambu Lab says its PLA Basic breaks at about 39 MPa along the layers and 35 MPa across them. They measured that on small, solid test bars that were pulled once. <a href="printing.html#matte">Matte PLA is weaker.</a></p>
   <p><b>Please do not turn this into a safety factor.</b> My calculation knows nothing about layers that did not stick well, a hot room, plastic that slowly gives way, notches or a screw that is too tight. All of these make a hold weaker, and I have not measured by how much.</p>
 
-  <h2>Before heavy climbers trust a hold</h2>
-  <p>A load test is still missing. This is how I plan to do it:</p>
+  <h2 id="load-test">Can you help with a load test?</h2>
+  <p>What is missing is a professional load test with measured numbers. I do not have the equipment for it. It could be done like this:</p>
   <ol class="steps">
-    <li>Print one of the most loaded holds and screw it onto the kind of panel it will hang on.</li>
-    <li>Pull it with a ratchet strap and a hanging scale to about 240 kg, in the direction a climber would. Stand well clear, wear glasses.</li>
-    <li>Keep it there for a minute. No cracks, no white lines, no screw that moves.</li>
-    <li>Pull a second one until it breaks, to see how much was left.</li>
+    <li>Print a hold with the settings from the file. The most interesting ones are those with the highest calculated stress across the layers, for example <a href="holds/dune-15.html">Dune 15</a>, <a href="holds/dune-11.html">Dune 11</a> and <a href="holds/dune-14.html">Dune 14</a>.</li>
+    <li>Screw it onto 18 mm birch multiplex, with a screw in every hole.</li>
+    <li>Pull on the grip with a winch or a hydraulic cylinder, in the direction a climber would. A load cell in between records the force. Nobody stands in line with the hold, and everybody wears safety glasses.</li>
+    <li>Go up slowly to 2000 N, the load I use in my calculation, or 1500 N for a foothold. Keep it there for a minute. Look for cracks, white lines and screws that move.</li>
+    <li>Then pull until something breaks. Write down the force, and whether the hold, the screw or the wood gave way.</li>
+    <li>Repeat it with a few prints of the same hold, better five than one. A single result can be luck.</li>
   </ol>
+  <p>If you have the equipment and want to help out, I would be really grateful for your numbers. <a href="https://github.com/mtunix/plateau-holds/issues" rel="noreferrer">Open an issue on GitHub</a> and tell me which hold it was, the filament, the printer and the force. A photo of the break helps a lot.</p>
 
   <h2>Before a hold goes on the wall</h2>
   <ul class="check">

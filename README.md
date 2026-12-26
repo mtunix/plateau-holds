@@ -24,7 +24,7 @@ I am working on more sets. Each one will get its own release.
 
 ## Print and mount
 
-- **Printer:** I print on a Bambu Lab P1S, so the plates are OrcaSlicer projects for it (0.4 mm nozzle, 256 × 256 mm bed). PLA, two colours, no supports. Please do not scale them. More in the [printing guide](https://mtunix.github.io/plateau-holds/printing.html).
+- **Printer:** I print on a Bambu Lab P1S, so the plates are OrcaSlicer projects for it (0.4 mm nozzle, 256 × 256 mm bed). PLA, two colours, no supports. Other plastics work too, the printing guide compares some. Please do not scale them. More in the [printing guide](https://mtunix.github.io/plateau-holds/printing.html).
 - **Screws:** 4.5 mm countersunk wood screws, one in every hole, right through the panel. More in the [mounting guide](https://mtunix.github.io/plateau-holds/mounting.html).
 
 ## Support
@@ -32,6 +32,8 @@ I am working on more sets. Each one will get its own release.
 Everything here is free. If you want to help me pay for filament and test prints, you can [leave a tip on Ko-fi](https://ko-fi.com/mtunix).
 
 Did you print one? Please open an issue and tell me how it went, especially if something broke.
+
+A professional load test with measured numbers is still missing, because I do not have the equipment for it. The [safety page](https://mtunix.github.io/plateau-holds/safety.html#load-test) describes how it could be done. If you can help out with numbers, I would be really grateful.
 
 ## Licence
 

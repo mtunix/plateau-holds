@@ -70,6 +70,21 @@
   <p>I use <b>PLA</b>. It is stiff and easy to print, and I calculated the strength for it. I have been testing printed holds on my wall at home for two years, with different shapes and print profiles. Most of the time it is just me on the wall, and I weigh 80 kg. A friend who weighs around 100 kg climbs there sometimes too. No hold has broken so far.</p>
   <p>PLA has two weak points you should know about. The first is heat. My wall is right below the roof, and the holds there have been through −5 °C in winter and 42 °C in summer. I would not go much higher than that: Bambu Lab says that its PLA Basic starts to bend at 54 °C under a load of 1.8 MPa. A dark hold in direct sun can get there quickly. The second is that PLA slowly gives way under constant pressure, for example under a tight screw. So check your screws from time to time.</p>
 
+  <h2 id="plastics">Other plastics</h2>
+  <p>You do not have to use PLA. Other plastics work for climbing holds too. My own experience is with PLA, so for the others I can only show you what the maker says. These are Bambu Lab’s numbers for its own filaments:</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Plastics for climbing holds"><table class="wide">
+    <thead><tr><th>Plastic</th><th class="r">Pulled across<br>the layers</th><th class="r">Bent across<br>the layers</th><th class="r">Hit across<br>the layers</th><th class="r">Softens<br>from</th><th>Good to know</th></tr></thead>
+    <tbody>
+      <tr><th>PLA Basic</th><td class="r">35 MPa</td><td class="r">68 MPa</td><td class="r">13.8 kJ/m²</td><td class="r">54 °C</td><td>Easy to print and stiff. Does not like heat.</td></tr>
+      <tr><th>PLA Tough</th><td class="r">39 MPa</td><td class="r">71 MPa</td><td class="r">12.3 kJ/m²</td><td class="r">53 °C</td><td>Across the layers hardly different from PLA Basic.</td></tr>
+      <tr><th>PETG Basic</th><td class="r">39 MPa</td><td class="r">64 MPa</td><td class="r">13.6 kJ/m²</td><td class="r">65 °C</td><td>About as strong as PLA and takes more heat. Tends to string.</td></tr>
+      <tr><th>PETG HF</th><td class="r">23 MPa</td><td class="r">48 MPa</td><td class="r">10.6 kJ/m²</td><td class="r">62 °C</td><td>Made for fast printing, but weaker between the layers.</td></tr>
+      <tr><th>ASA</th><td class="r">35 MPa</td><td class="r">42 MPa</td><td class="r">4.9 kJ/m²</td><td class="r">92 °C</td><td>Best with heat and sun, but takes hits badly. Warps easily, and needs a closed printer and fresh air.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine">Measured on solid test bars. “Softens from” is the heat deflection temperature at 1.8 MPa.</p>
+  <p>If your wall gets hotter than mine, I would try a normal PETG first. My files are set up for PLA, so pick the right filament profile in OrcaSlicer and keep my walls and infill. I calculated the strength for PLA only, so test the first hold carefully.</p>
+
   <h2 id="matte">PLA is not always the same PLA</h2>
   <p>Two spools can both say PLA and still be quite different. Every maker has their own recipe, and additives for a special look also change how strong the print is. <b>Matte PLA is usually weaker than normal PLA.</b> It looks great, but the additives that make it matte cost strength, most of all between the layers. That is where a printed hold is weakest anyway.</p>
   <p>Here are Bambu Lab’s own numbers for both kinds:</p>
@@ -83,8 +98,8 @@
     </tbody>
   </table></div>
   <p>So matte PLA loses almost a third when you pull the layers apart, and about half when you bend or hit them. Other matte filaments can be weaker still: Polymaker gives only 12 MPa across the layers for its PolyTerra. With 2000 N on the grip, my calculation gives up to 15 MPa there, so that filament would not be strong enough for every hold.</p>
-  <p>That is why I recommend normal PLA for climbing holds, for both colours. My print files are set up for Bambu PLA Basic. Whatever you use, look for the data sheet of your filament and check the value across the layers. It is often called “Z”.</p>
-  <p class="fine">Sources: <a href="https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf" rel="noreferrer">Bambu PLA Basic, technical data sheet</a>. <a href="https://www.additive-x.com/shop/mpattachments/file/viewonline/id/513/product_id/2261" rel="noreferrer">Bambu PLA Matte, technical data sheet</a>. <a href="https://polymaker.com/wp-content/uploads/TDS_PolyTerra_PLA_V6.0_2026-06-08_EN.pdf" rel="noreferrer">Polymaker PolyTerra PLA, technical data sheet</a>. <a href="https://cnckitchen.com/blog/the-effect-of-extrusion-width-on-strength-and-quality-of-3d-prints" rel="noreferrer">CNC Kitchen, the effect of extrusion width</a>.</p>
+  <p>That is why I recommend normal PLA for climbing holds, for both colours. The files are set up for Bambu PLA Basic. Whatever you use, look for the data sheet of your filament and check the value across the layers. It is often called “Z”.</p>
+  <p class="fine">Sources: <a href="https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf" rel="noreferrer">Bambu PLA Basic, technical data sheet</a>. <a href="https://www.additive-x.com/shop/mpattachments/file/viewonline/id/513/product_id/2261" rel="noreferrer">Bambu PLA Matte</a>, <a href="https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Tough_Technical_Data_Sheet.pdf" rel="noreferrer">PLA Tough</a>, <a href="https://www.additive-x.com/shop/mpattachments/file/viewonline/id/580/product_id/2330" rel="noreferrer">PETG Basic</a>, <a href="https://botland.com.pl/img/art/inne/25540_karta_produktu.pdf" rel="noreferrer">PETG HF</a> and <a href="https://www.additive-x.com/shop/mpattachments/file/viewonline/id/612/product_id/2399" rel="noreferrer">ASA</a>, technical data sheets. <a href="https://polymaker.com/wp-content/uploads/TDS_PolyTerra_PLA_V6.0_2026-06-08_EN.pdf" rel="noreferrer">Polymaker PolyTerra PLA, technical data sheet</a>. <a href="https://cnckitchen.com/blog/the-effect-of-extrusion-width-on-strength-and-quality-of-3d-prints" rel="noreferrer">CNC Kitchen, the effect of extrusion width</a>.</p>
 </article>
 </main>
 <footer class="foot">
