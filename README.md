@@ -7,7 +7,7 @@
 ![The Dune set](docs/img/set-dune.webp)
 
 > [!WARNING]
-> These holds are new, and I have not printed or load-tested them yet. The strength numbers are calculated, not measured. Read the [safety page](https://mtunix.github.io/plateau-holds/safety.html) before you climb on anything. If you print a hold, you are the one testing it.
+> These holds are new designs. The strength numbers are calculated, not measured. Read the [safety page](https://mtunix.github.io/plateau-holds/safety.html) before you climb on anything. If you print a hold, you are the one testing it.
 
 ## My wall
 
