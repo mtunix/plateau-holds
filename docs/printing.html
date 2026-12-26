@@ -51,7 +51,7 @@
   <h2>Settings per set</h2>
   <div class="scroll" tabindex="0" role="region" aria-label="Print settings"><table class="wide">
     <thead><tr><th>Set</th><th>Material</th><th>Layers</th><th>Walls</th><th>Infill</th><th>Line width</th></tr></thead>
-    <tbody><tr><th><a href="sets/dune.html#files">Dune</a></th><td>PLA</td><td>0.28 mm, first layer 0.2 mm</td><td>6 walls</td><td>25 %, cubic</td><td>0.6 mm for the inner walls and the infill</td></tr><tr><th><a href="sets/erg.html#files">Erg</a></th><td>PLA, two colours</td><td>0.28 mm, first layer 0.2 mm</td><td>6 walls</td><td>25 %, cubic</td><td>0.6 mm for the inner walls and the infill</td></tr></tbody>
+    <tbody><tr><th><a href="sets/dune.html#files">Dune</a></th><td>PLA, two colours</td><td>0.28 mm, first layer 0.2 mm</td><td>6 walls</td><td>25 %, cubic</td><td>0.6 mm for the inner walls and the infill</td></tr><tr><th><a href="sets/erg.html#files">Erg</a></th><td>PLA, two colours</td><td>0.28 mm, first layer 0.2 mm</td><td>6 walls</td><td>25 %, cubic</td><td>0.6 mm for the inner walls and the infill</td></tr></tbody>
   </table></div>
 
   <h2>Two colours</h2>
@@ -69,7 +69,22 @@
   <h2 id="material">Which plastic</h2>
   <p>I use <b>PLA</b>. It is stiff and easy to print, and I calculated the strength for it. I have been testing printed holds on my wall at home for two years, with different shapes and print profiles, and heavier climbers of around 100 kg use them too. No hold has broken so far.</p>
   <p>PLA has two weak points you should know about. The first is heat. My wall is right below the roof, and the holds there have been through −5 °C in winter and 42 °C in summer. I would not go much higher than that: Bambu Lab says that its PLA Basic starts to bend at 54 °C under a load of 1.8 MPa. A dark hold in direct sun can get there quickly. The second is that PLA slowly gives way under constant pressure, for example under a tight screw. So check your screws from time to time.</p>
-  <p class="fine">Sources: <a href="https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf" rel="noreferrer">Bambu PLA Basic, technical data sheet</a>. <a href="https://cnckitchen.com/blog/the-effect-of-extrusion-width-on-strength-and-quality-of-3d-prints" rel="noreferrer">CNC Kitchen, the effect of extrusion width</a>.</p>
+
+  <h2 id="matte">PLA is not always the same PLA</h2>
+  <p>Two spools can both say PLA and still be quite different. Every maker has their own recipe, and additives for a special look also change how strong the print is. <b>Matte PLA is usually weaker than normal PLA.</b> It looks great, but the additives that make it matte cost strength, most of all between the layers. That is where a printed hold is weakest anyway.</p>
+  <p>Here are Bambu Lab’s own numbers for both kinds:</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Normal and matte PLA"><table>
+    <thead><tr><th>Bambu Lab</th><th class="r">PLA Basic</th><th class="r">PLA Matte</th></tr></thead>
+    <tbody>
+      <tr><td>Pulled along the layers</td><td class="r">39 MPa</td><td class="r">32 MPa</td></tr>
+      <tr><td>Pulled across the layers</td><td class="r">35 MPa</td><td class="r">25 MPa</td></tr>
+      <tr><td>Bent across the layers</td><td class="r">68 MPa</td><td class="r">32 MPa</td></tr>
+      <tr><td>Hit across the layers</td><td class="r">13.8 kJ/m²</td><td class="r">6.6 kJ/m²</td></tr>
+    </tbody>
+  </table></div>
+  <p>So matte PLA loses almost a third when you pull the layers apart, and about half when you bend or hit them. Other matte filaments can be weaker still: Polymaker gives only 12 MPa across the layers for its PolyTerra. With 2000 N on the grip, my calculation gives up to 15 MPa there, so that filament would not be strong enough for every hold.</p>
+  <p>That is why I recommend normal PLA for climbing holds, for both colours. My print files are set up for Bambu PLA Basic. Whatever you use, look for the data sheet of your filament and check the value across the layers. It is often called “Z”.</p>
+  <p class="fine">Sources: <a href="https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PLA_Basic_Technical_Data_Sheet.pdf" rel="noreferrer">Bambu PLA Basic, technical data sheet</a>. <a href="https://www.additive-x.com/shop/mpattachments/file/viewonline/id/513/product_id/2261" rel="noreferrer">Bambu PLA Matte, technical data sheet</a>. <a href="https://polymaker.com/wp-content/uploads/TDS_PolyTerra_PLA_V6.0_2026-06-08_EN.pdf" rel="noreferrer">Polymaker PolyTerra PLA, technical data sheet</a>. <a href="https://cnckitchen.com/blog/the-effect-of-extrusion-width-on-strength-and-quality-of-3d-prints" rel="noreferrer">CNC Kitchen, the effect of extrusion width</a>.</p>
 </article>
 </main>
 <footer class="foot">
