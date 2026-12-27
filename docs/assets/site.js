@@ -62,6 +62,19 @@
     give.addEventListener('click', e => { if (e.target === give && (!pay || pay.hidden)) give.close(); });      // a click beside the box, but not in the middle of a payment
   }
 
+  // Counting visits and clicks with GoatCounter (no cookies), only on the public address: not from disk, not in the local network. The script lies next to this one, so the browser talks to GoatCounter's counter only. Without it everything works the same.
+  const me = document.currentScript, gc = me && me.dataset.count, off = () => { try { return localStorage.getItem('skipgc') === 't'; } catch (e) { return true; } }; let tell = () => {};
+  if (gc && location.href.startsWith(me.dataset.home)) {
+    window.goatcounter = { endpoint: gc, path: () => location.pathname.replace(/index\.html$/, '') }; const s = document.createElement('script'); s.async = true; s.src = me.src.replace(/site\.js.*/, 'count.js'); document.head.append(s);
+    tell = (path, title) => { try { window.goatcounter.count({ event: true, path: 'plateau-holds ' + path, title }); } catch (e) { /* blocked or not loaded yet */ } };
+  }
+  document.addEventListener('click', e => {      // after the donation box had its say: a click that it stopped is not a download yet
+    const a = e.target.closest('a[href]'); if (!a) return; const f = decodeURIComponent(a.pathname.split('/').pop());
+    if (a.hasAttribute('download')) { if (!e.defaultPrevented) tell('download ' + f, 'Download ' + f); } else if (a.hostname === 'ko-fi.com') tell('ko-fi link', 'Opened the Ko-fi page');
+  });
+  $('[data-pay]').forEach(b => b.addEventListener('click', () => tell('donate button', 'Clicked “Donate and download”')));
+  $('[data-nocount]').forEach(b => { const say = () => { b.textContent = off() ? 'You are not counted in this browser. Count me again' : 'Do not count me in this browser'; }; b.hidden = false; b.addEventListener('click', () => { try { if (off()) localStorage.removeItem('skipgc'); else localStorage.setItem('skipgc', 't'); } catch (e) { /* private window */ } say(); }); say(); });
+
   $('.calc').forEach(f => {                     // screws go right through the panel: panel + plastic + 7 mm, next 5 mm
     const i = $('input', f)[0], len = (p, z) => Math.ceil((p + z + 7) / 5 - 1e-6) * 5; f.addEventListener('submit', e => e.preventDefault());
     const list = L => [...new Set(L)].sort((a, b) => b - a).map(q => L.filter(x => x === q).length + ' × ' + q + ' mm').join(' + ');
