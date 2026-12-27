@@ -3,3 +3,5 @@ The hand for scale in the 3D view
 Made from the hand of "Body Male - Realistic" in the Human Base Meshes bundle v1.4.1 by Blender Studio and community contributors,
 https://www.blender.org/download/demo-files/ , released as CC0 1.0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/
 Changed: mirrored, scaled to 18 cm, cut off below the wrist, fewer triangles.
+
+The foot inside the climbing shoe comes from the same model (stretched to fit the shoe). The shoe itself is my own work.
