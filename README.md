@@ -17,7 +17,7 @@ I have a spray wall at home that leans 50°, and I climb on printed holds there.
 
 | Set | Holds | Files |
 |---|---|---|
-| [**Dune**](https://mtunix.github.io/plateau-holds/sets/dune.html) | 15 crimps, 8 footholds | [dune-v1.1](https://github.com/mtunix/plateau-holds/releases/tag/dune-v1.1) |
+| [**Dune**](https://mtunix.github.io/plateau-holds/sets/dune.html) | 15 crimps, 8 footholds | [dune-v1.2](https://github.com/mtunix/plateau-holds/releases/tag/dune-v1.2) |
 | [**Dune Crest**](https://mtunix.github.io/plateau-holds/sets/dune-crest.html) | 8 pinches, 6 slopers | [dune-crest-v1.0](https://github.com/mtunix/plateau-holds/releases/tag/dune-crest-v1.0) |
 
 I am working on more sets. Each one will get its own release.
