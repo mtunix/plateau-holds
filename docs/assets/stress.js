@@ -11,7 +11,7 @@
     const bend = (way, a, c) => { const o = M0 + ((way * 2 + a) * C + c) * m * 2; return (j, k) => { const i = o + 2 * (j * gz + k); return ((raw[i] | raw[i + 1] << 8) << 16 >> 16) / 1000; }; };
     const mpa = b => ((b - 1) / 31) ** 2 * D.top, RAMP = ['#f6e3d3', '#f3c19c', '#ee9560', '#dc6227', '#a93a10', '#6b1f06'], TOP = 20, GREY = '#b9c4c5';
     const a = 50 * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), at = (y, z) => [y * s + z * c, -y * c + z * s], [, , y0, y1] = D.box, o0 = at(...D.at);
-    const E = [at(y0 - 8, -11), at(y1 + 8, -11), at(y0 - 8, 0), at(y1 + 8, 0)], left = Math.min(...E.map(p => p[0])) - 2, right = Math.max(...E.map(p => p[0])) + 4, up = Math.min(...E.map(p => p[1])) - 2, low = Math.max(o0[1] + 28, ...E.map(p => p[1])) + 2;
+    const E = [at(y0 - 8, -11), at(y1 + 8, -11), at(y0 - 8, 0), at(y1 + 8, 0), at(D.at[0] + 2, nz * hz)], left = Math.min(...E.map(p => p[0])) - 2, right = Math.max(...E.map(p => p[0])) + 4, up = Math.min(...E.map(p => p[1])) - 2, low = Math.max(o0[1] + 28, ...E.map(p => p[1])) + 2;
     const st = { kind: 0, way: 0, load: D.load, cut: 0, bend: false }; let k = 1, last = null;
 
     function draw() {

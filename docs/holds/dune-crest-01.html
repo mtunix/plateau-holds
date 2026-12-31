@@ -52,9 +52,9 @@
       <dl class="spec">
         <dt>Type</dt><dd>Pinch</dd>
 <dt>How hard</dt><dd><span class="lev hard" data-levels="good 0 medium 9 hard 24"><i></i><i></i><i></i><i></i> <span>Hard</span></span> <a class="quiet" href="../index.html#how-hard">estimate</a></dd><dt>One hand holds</dt><dd>about <span data-hold="0.574 0.575 0.576 0.576 0.577 0.577 0.578 0.578">58 %</span> of what it holds on a flat 20 mm edge</dd>        <dt>Size</dt><dd>85 × 142 × 44 mm</dd>
-<dt>Edge radius</dt><dd>8 mm</dd>        <dt>Screws</dt><dd>2 × 35 mm, 4.5 mm countersunk</dd>
+<dt>Edge radius</dt><dd>8 mm</dd>        <dt>Screws</dt><dd>1 × 35 mm + 1 × 30 mm, 4.5 mm countersunk</dd>
       </dl>
-      <ul class="files"><li><a class="btn" href="https://github.com/mtunix/plateau-holds/releases/download/dune-crest-v1.1/Dune_Crest_01.3mf" download>Download 3MF project, two colours</a> <span>1.2 MB</span></li><li><a class="" href="https://github.com/mtunix/plateau-holds/releases/download/dune-crest-v1.1/Dune_Crest_01.stl" download>STL, one colour</a> <span>4.0 MB</span></li></ul>
+      <ul class="files"><li><a class="btn" href="https://github.com/mtunix/plateau-holds/releases/download/dune-crest-v2.0/Dune_Crest_01.3mf" download>Download 3MF project, two colours</a> <span>1.2 MB</span></li><li><a class="" href="https://github.com/mtunix/plateau-holds/releases/download/dune-crest-v2.0/Dune_Crest_01.stl" download>STL, one colour</a> <span>4.0 MB</span></li></ul>
     </div>
   </div>
 </section>
@@ -69,18 +69,18 @@
   <div>
     <h2>Print it</h2>
     <dl class="spec">
-<dt>Material</dt><dd>PLA, two colours</dd><dt>Layers</dt><dd>0.28 mm, first layer 0.2 mm</dd><dt>Walls</dt><dd>5 walls, that is enough for this hold</dd><dt>Line width</dt><dd>0.6 mm for the inner walls and the infill</dd><dt>Infill</dt><dd>25 %, cubic</dd><dt>Top, bottom</dt><dd>4 solid layers at the top and the bottom</dd><dt>Supports</dt><dd>Not needed, flat back on the bed</dd><dt>Plate 4</dt><dd>6h 24m together with 12, 14. <a href="https://github.com/mtunix/plateau-holds/releases/download/dune-crest-v1.1/Dune_Crest_plate_4.3mf" download>Dune_Crest_plate_4.3mf</a> <span class="mute">5.3 MB</span></dd>    </dl>
+<dt>Material</dt><dd>PLA, two colours</dd><dt>Layers</dt><dd>0.28 mm, first layer 0.2 mm</dd><dt>Walls</dt><dd>5 walls, that is enough for this hold</dd><dt>Line width</dt><dd>0.6 mm for the inner walls and the infill</dd><dt>Infill</dt><dd>25 %, cubic</dd><dt>Top, bottom</dt><dd>4 solid layers at the top and the bottom</dd><dt>Supports</dt><dd>Not needed, flat back on the bed</dd><dt>Plate 3</dt><dd>4h 46m together with 07, 13. <a href="https://github.com/mtunix/plateau-holds/releases/download/dune-crest-v2.0/Dune_Crest_plate_3.3mf" download>Dune_Crest_plate_3.3mf</a> <span class="mute">4.4 MB</span></dd>    </dl>
 <p class="fine">Do not scale the holds, and keep the layer height: the screw holes and the colours depend on it.</p>  </div>
   <div>
     <h2>Screw it on</h2>
-    <form class="calc" data-seats="10.0,10.0"><label>Thickness of your panel <span><input type="number" min="9" max="60" step="1" value="18" inputmode="numeric"> mm</span></label><output>2 × 35 mm</output></form>
-    <p>4.5 mm countersunk wood screws, one in every hole. They go right through the panel. Length = panel + 10 mm of plastic under the head + 7 mm, rounded up to the next 5 mm.</p>
+    <form class="calc" data-seats="10.0,5.0"><label>Thickness of your panel <span><input type="number" min="9" max="60" step="1" value="18" inputmode="numeric"> mm</span></label><output>1 × 35 mm + 1 × 30 mm</output></form>
+    <p>4.5 mm countersunk wood screws, one in every hole. They go right through the panel. Length = panel + 5 to 10 mm of plastic under the head + 7 mm, rounded up to the next 5 mm.</p>
     <p class="fine"><a href="../mounting.html">Mounting guide</a></p>
   </div>
   <div>
     <h2>Calculated strength</h2>
-    <p><b class="num">11 MPa</b> across the layers and <b class="num">13 MPa</b> in any direction. That is the highest stress in the plastic with 2000 N on the grip on a 50° wall. I calculated it for the print as it is sliced, with its walls and infill. The strongest pull on one screw is about 1340 N.</p>
-    <p>For comparison: Bambu Lab says its PLA Basic breaks at about 35 MPa across the layers. This is a calculation, not a test. <a href="../safety.html#stress">What the number means</a></p>
+    <p><b class="num">10 MPa</b> across the layers and <b class="num">14 MPa</b> in any direction. That is the stress in the most loaded parts of the plastic with 2000 N on the grip on a 50° wall. I calculated it for the print as it is sliced, with its walls and infill. The strongest pull on one screw is about 1640 N.</p>
+    <p>For comparison: Bambu Lab says its PLA Basic breaks at about 35 MPa across the layers. In small spots, mostly at the screw heads, it can be up to about three times as high. This is a calculation, not a test. <a href="../safety.html#stress">What the number means</a></p>
   </div>
 </section>
 </main>
